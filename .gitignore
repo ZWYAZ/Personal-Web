@@ -1,0 +1,46 @@
+node_modules/
+dist/
+/public/
+.DS_Store
+.env
+.env.*
+
+.config/
+.local/
+.npm-cache/
+.npm-logs/
+
+*.log
+coverage/
+
+.replit
+old_home*.tsx
+cassette_tape.tsx
+test*.js
+add_*.js
+change_*.js
+check_*.js
+delete_*.js
+enhance_*.js
+finalize_*.js
+find_*.js
+fix_*.js
+generate_*.js
+get_*.js
+make_*.js
+redesign_*.js
+remove_*.js
+replace_*.js
+set_*.js
+shuffle_*.js
+sort_*.js
+step*.js
+update_*.js
+
+client/public/images/my-creations-rendered/Am I a witch yet?.JPG
+client/public/images/my-creations-rendered/Cyber Spring Festival Fireworks.MOV
+client/public/images/my-creations-rendered/Glass of Light & Haze.jpg
+client/public/images/my-creations-rendered/Level Up.jpg
+client/public/images/my-creations-rendered/Not bronze, but close.JPG
+client/public/images/my-creations-rendered/Red Haze Lace Wing.jpg
+client/public/images/my-creations-rendered/Warm felt, soft grass.JPG
