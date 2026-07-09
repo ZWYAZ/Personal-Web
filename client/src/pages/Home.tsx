@@ -8,6 +8,9 @@ import BorderGlow from "@/components/BorderGlow";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const publicAsset = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+
 // --- Mock Components ---
 function FaceContentContainer({ children, className = "", style }: any) {
   return (
@@ -128,65 +131,65 @@ const blocks = {
   backToTopTitle: { content: "EJECT" },
   galleryData: {
     rows: [
-      { album: "gaze", caption: "Ancient Glow", media: { type: "image", src: "/images/my-gaze-framed/Ancient Glow.JPG" } },
-      { album: "gaze", caption: "Beware the Deep", media: { type: "image", src: "/images/my-gaze-framed/Beware the Deep.JPG" } },
-      { album: "gaze", caption: "Branches Over Lake", media: { type: "image", src: "/images/my-gaze-framed/Branches Over Lake.jpg" } },
-      { album: "gaze", caption: "Chromatic Stream", media: { type: "image", src: "/images/my-gaze-framed/Chromatic Stream.JPG" } },
-      { album: "gaze", caption: "City Chiclet", media: { type: "image", src: "/images/my-gaze-framed/City Chiclet.JPG" } },
-      { album: "gaze", caption: "City Grain", media: { type: "image", src: "/images/my-gaze-framed/City Grain.JPG" } },
-      { album: "gaze", caption: "Clue of the Crimson Walk", media: { type: "image", src: "/images/my-gaze-framed/Clue of the Crimson Walk.JPG" } },
-      { album: "gaze", caption: "Color Strata", media: { type: "image", src: "/images/my-gaze-framed/Color Strata.jpg" } },
-      { album: "gaze", caption: "Curious Whisker", media: { type: "image", src: "/images/my-gaze-framed/Curious Whisker.JPG" } },
-      { album: "gaze", caption: "Dinner Patrol", media: { type: "image", src: "/images/my-gaze-framed/Dinner Patrol.JPG" } },
-      { album: "gaze", caption: "Dreams Ignite", media: { type: "image", src: "/images/my-gaze-framed/Dreams Ignite.JPG" } },
-      { album: "gaze", caption: "Ephemeral Burst", media: { type: "image", src: "/images/my-gaze-framed/Ephemeral Burst.JPG" } },
-      { album: "gaze", caption: "Fading Light on Fall", media: { type: "image", src: "/images/my-gaze-framed/Fading Light on Fall.jpg" } },
-      { album: "gaze", caption: "Fish-Mouth Rock", media: { type: "image", src: "/images/my-gaze-framed/Fish-Mouth Rock.jpg" } },
-      { album: "gaze", caption: "Flow Divided", media: { type: "image", src: "/images/my-gaze-framed/Flow Divided.jpg" } },
-      { album: "gaze", caption: "Fluff Meets Blue", media: { type: "image", src: "/images/my-gaze-framed/Fluff Meets Blue.jpg" } },
-      { album: "gaze", caption: "Gold on Crimson", media: { type: "image", src: "/images/my-gaze-framed/Gold on Crimson.jpg" } },
-      { album: "gaze", caption: "Green Canopy Solitude", media: { type: "image", src: "/images/my-gaze-framed/Green Canopy Solitude.JPG" } },
-      { album: "gaze", caption: "Greens", media: { type: "image", src: "/images/my-gaze-framed/Greens.JPG" } },
-      { album: "gaze", caption: "Heaven's Palette", media: { type: "image", src: "/images/my-gaze-framed/Heaven's Palette.jpg" } },
-      { album: "gaze", caption: "Hello, My Dark Twin", media: { type: "image", src: "/images/my-gaze-framed/Hello, My Dark Twin.JPG" } },
-      { album: "gaze", caption: "Hushed Gallery", media: { type: "image", src: "/images/my-gaze-framed/Hushed Gallery.JPG" } },
-      { album: "gaze", caption: "Iced Murmur", media: { type: "image", src: "/images/my-gaze-framed/Iced Murmur.JPG" } },
-      { album: "gaze", caption: "Inquisitive Paws", media: { type: "image", src: "/images/my-gaze-framed/Inquisitive Paws.JPG" } },
-      { album: "gaze", caption: "Jade Staircase", media: { type: "image", src: "/images/my-gaze-framed/Jade Staircase.jpg" } },
-      { album: "gaze", caption: "Kitty Quest", media: { type: "image", src: "/images/my-gaze-framed/Kitty Quest.JPG" } },
-      { album: "gaze", caption: "Meadow Meets Motor", media: { type: "image", src: "/images/my-gaze-framed/Meadow Meets Motor.JPG" } },
-      { album: "gaze", caption: "Meow-Ment in Time", media: { type: "image", src: "/images/my-gaze-framed/Meow-Ment in Time.JPG" } },
-      { album: "gaze", caption: "Merging Shades", media: { type: "image", src: "/images/my-gaze-framed/Merging Shades.JPG" } },
-      { album: "gaze", caption: "Mirrored Woods", media: { type: "image", src: "/images/my-gaze-framed/Mirrored Woods.jpg" } },
-      { album: "gaze", caption: "Moss Meets Purple", media: { type: "image", src: "/images/my-gaze-framed/Moss Meets Purple.jpg" } },
-      { album: "gaze", caption: "Nose Knows", media: { type: "image", src: "/images/my-gaze-framed/Nose Knows.JPG" } },
-      { album: "gaze", caption: "Old Prayer, New Towers", media: { type: "image", src: "/images/my-gaze-framed/Old Prayer, New Towers.JPG" } },
-      { album: "gaze", caption: "Rippling Green & Red", media: { type: "image", src: "/images/my-gaze-framed/Rippling Green & Red.JPG" } },
-      { album: "gaze", caption: "Serene Glimpse", media: { type: "image", src: "/images/my-gaze-framed/Serene Glimpse.jpg" } },
-      { album: "gaze", caption: "Shadow Flow", media: { type: "image", src: "/images/my-gaze-framed/Shadow Flow.jpg" } },
-      { album: "gaze", caption: "Skyline Supervisor", media: { type: "image", src: "/images/my-gaze-framed/Skyline Supervisor.jpg" } },
-      { album: "gaze", caption: "Snowmelt in woods", media: { type: "image", src: "/images/my-gaze-framed/Snowmelt in woods.jpg" } },
-      { album: "gaze", caption: "Stillness Motion", media: { type: "image", src: "/images/my-gaze-framed/Stillness Motion.JPG" } },
-      { album: "gaze", caption: "Stone Kingdom Residents", media: { type: "image", src: "/images/my-gaze-framed/Stone Kingdom Residents.JPG" } },
-      { album: "gaze", caption: "Sunbeam Sovereign", media: { type: "image", src: "/images/my-gaze-framed/Sunbeam Sovereign.JPG" } },
-      { album: "gaze", caption: "Tangerine Shade", media: { type: "image", src: "/images/my-gaze-framed/Tangerine Shade.jpg" } },
-      { album: "gaze", caption: "Tiered Canvas", media: { type: "image", src: "/images/my-gaze-framed/Tiered Canvas.JPG" } },
-      { album: "gaze", caption: "Tinted Terraces", media: { type: "image", src: "/images/my-gaze-framed/Tinted Terraces.jpg" } },
-      { album: "gaze", caption: "Tiny Violet", media: { type: "image", src: "/images/my-gaze-framed/Tiny Violet.JPG" } },
-      { album: "gaze", caption: "Trees taking a dip", media: { type: "image", src: "/images/my-gaze-framed/Trees taking a dip.jpg" } },
-      { album: "gaze", caption: "Valley's Sunlit Sanctuary", media: { type: "image", src: "/images/my-gaze-framed/Valley’s Sunlit Sanctuary.JPG" } },
-      { album: "gaze", caption: "Velvet & Turquoise", media: { type: "image", src: "/images/my-gaze-framed/Velvet & Turquoise.jpg" } },
-      { album: "gaze", caption: "Warm fur, soft dreams", media: { type: "image", src: "/images/my-gaze-framed/Warm fur, soft dreams.jpg" } },
-      { album: "gaze", caption: "Weedland's Tiny Star", media: { type: "image", src: "/images/my-gaze-framed/Weedland's Tiny Star.jpg" } },
-      { album: "gaze", caption: "Where Waters Meet", media: { type: "image", src: "/images/my-gaze-framed/Where Waters Meet.JPG" } },
-      { album: "creation", caption: "Am I a witch yet?", media: { type: "image", src: "/images/my-creations-rendered/am-i-a-witch-yet.JPG" } },
-      { album: "creation", caption: "Cyber Spring Festival Fireworks", media: { type: "video", src: "/images/my-creations-rendered/cyber-spring-festival-fireworks.MOV" } },
-      { album: "creation", caption: "Glass of Light & Haze", media: { type: "image", src: "/images/my-creations-rendered/glass-of-light-and-haze.jpg" } },
-      { album: "creation", caption: "Level Up", media: { type: "image", src: "/images/my-creations-rendered/level-up.jpg" } },
-      { album: "creation", caption: "Not bronze, but close", media: { type: "image", src: "/images/my-creations-rendered/not-bronze-but-close.JPG" } },
-      { album: "creation", caption: "Red Haze Lace Wing", media: { type: "image", src: "/images/my-creations-rendered/red-haze-lace-wing.jpg" } },
-      { album: "creation", caption: "Warm felt, soft grass", media: { type: "image", src: "/images/my-creations-rendered/warm-felt-soft-grass.JPG" } },
-      { album: "creation", caption: "Woven Spectrum", media: { type: "image", src: "/images/my-creations-rendered/woven-spectrum.JPG" } }
+      { album: "gaze", caption: "Ancient Glow", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Ancient Glow.JPG") } },
+      { album: "gaze", caption: "Beware the Deep", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Beware the Deep.JPG") } },
+      { album: "gaze", caption: "Branches Over Lake", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Branches Over Lake.jpg") } },
+      { album: "gaze", caption: "Chromatic Stream", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Chromatic Stream.JPG") } },
+      { album: "gaze", caption: "City Chiclet", media: { type: "image", src: publicAsset("/images/my-gaze-framed/City Chiclet.JPG") } },
+      { album: "gaze", caption: "City Grain", media: { type: "image", src: publicAsset("/images/my-gaze-framed/City Grain.JPG") } },
+      { album: "gaze", caption: "Clue of the Crimson Walk", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Clue of the Crimson Walk.JPG") } },
+      { album: "gaze", caption: "Color Strata", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Color Strata.jpg") } },
+      { album: "gaze", caption: "Curious Whisker", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Curious Whisker.JPG") } },
+      { album: "gaze", caption: "Dinner Patrol", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Dinner Patrol.JPG") } },
+      { album: "gaze", caption: "Dreams Ignite", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Dreams Ignite.JPG") } },
+      { album: "gaze", caption: "Ephemeral Burst", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Ephemeral Burst.JPG") } },
+      { album: "gaze", caption: "Fading Light on Fall", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Fading Light on Fall.jpg") } },
+      { album: "gaze", caption: "Fish-Mouth Rock", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Fish-Mouth Rock.jpg") } },
+      { album: "gaze", caption: "Flow Divided", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Flow Divided.jpg") } },
+      { album: "gaze", caption: "Fluff Meets Blue", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Fluff Meets Blue.jpg") } },
+      { album: "gaze", caption: "Gold on Crimson", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Gold on Crimson.jpg") } },
+      { album: "gaze", caption: "Green Canopy Solitude", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Green Canopy Solitude.JPG") } },
+      { album: "gaze", caption: "Greens", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Greens.JPG") } },
+      { album: "gaze", caption: "Heaven's Palette", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Heaven's Palette.jpg") } },
+      { album: "gaze", caption: "Hello, My Dark Twin", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Hello, My Dark Twin.JPG") } },
+      { album: "gaze", caption: "Hushed Gallery", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Hushed Gallery.JPG") } },
+      { album: "gaze", caption: "Iced Murmur", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Iced Murmur.JPG") } },
+      { album: "gaze", caption: "Inquisitive Paws", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Inquisitive Paws.JPG") } },
+      { album: "gaze", caption: "Jade Staircase", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Jade Staircase.jpg") } },
+      { album: "gaze", caption: "Kitty Quest", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Kitty Quest.JPG") } },
+      { album: "gaze", caption: "Meadow Meets Motor", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Meadow Meets Motor.JPG") } },
+      { album: "gaze", caption: "Meow-Ment in Time", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Meow-Ment in Time.JPG") } },
+      { album: "gaze", caption: "Merging Shades", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Merging Shades.JPG") } },
+      { album: "gaze", caption: "Mirrored Woods", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Mirrored Woods.jpg") } },
+      { album: "gaze", caption: "Moss Meets Purple", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Moss Meets Purple.jpg") } },
+      { album: "gaze", caption: "Nose Knows", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Nose Knows.JPG") } },
+      { album: "gaze", caption: "Old Prayer, New Towers", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Old Prayer, New Towers.JPG") } },
+      { album: "gaze", caption: "Rippling Green & Red", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Rippling Green & Red.JPG") } },
+      { album: "gaze", caption: "Serene Glimpse", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Serene Glimpse.jpg") } },
+      { album: "gaze", caption: "Shadow Flow", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Shadow Flow.jpg") } },
+      { album: "gaze", caption: "Skyline Supervisor", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Skyline Supervisor.jpg") } },
+      { album: "gaze", caption: "Snowmelt in woods", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Snowmelt in woods.jpg") } },
+      { album: "gaze", caption: "Stillness Motion", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Stillness Motion.JPG") } },
+      { album: "gaze", caption: "Stone Kingdom Residents", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Stone Kingdom Residents.JPG") } },
+      { album: "gaze", caption: "Sunbeam Sovereign", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Sunbeam Sovereign.JPG") } },
+      { album: "gaze", caption: "Tangerine Shade", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Tangerine Shade.jpg") } },
+      { album: "gaze", caption: "Tiered Canvas", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Tiered Canvas.JPG") } },
+      { album: "gaze", caption: "Tinted Terraces", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Tinted Terraces.jpg") } },
+      { album: "gaze", caption: "Tiny Violet", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Tiny Violet.JPG") } },
+      { album: "gaze", caption: "Trees taking a dip", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Trees taking a dip.jpg") } },
+      { album: "gaze", caption: "Valley's Sunlit Sanctuary", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Valley’s Sunlit Sanctuary.JPG") } },
+      { album: "gaze", caption: "Velvet & Turquoise", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Velvet & Turquoise.jpg") } },
+      { album: "gaze", caption: "Warm fur, soft dreams", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Warm fur, soft dreams.jpg") } },
+      { album: "gaze", caption: "Weedland's Tiny Star", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Weedland's Tiny Star.jpg") } },
+      { album: "gaze", caption: "Where Waters Meet", media: { type: "image", src: publicAsset("/images/my-gaze-framed/Where Waters Meet.JPG") } },
+      { album: "creation", caption: "Am I a witch yet?", media: { type: "image", src: publicAsset("/images/my-creations-rendered/am-i-a-witch-yet.JPG") } },
+      { album: "creation", caption: "Cyber Spring Festival Fireworks", media: { type: "video", src: publicAsset("/images/my-creations-rendered/cyber-spring-festival-fireworks.MOV") } },
+      { album: "creation", caption: "Glass of Light & Haze", media: { type: "image", src: publicAsset("/images/my-creations-rendered/glass-of-light-and-haze.jpg") } },
+      { album: "creation", caption: "Level Up", media: { type: "image", src: publicAsset("/images/my-creations-rendered/level-up.jpg") } },
+      { album: "creation", caption: "Not bronze, but close", media: { type: "image", src: publicAsset("/images/my-creations-rendered/not-bronze-but-close.JPG") } },
+      { album: "creation", caption: "Red Haze Lace Wing", media: { type: "image", src: publicAsset("/images/my-creations-rendered/red-haze-lace-wing.jpg") } },
+      { album: "creation", caption: "Warm felt, soft grass", media: { type: "image", src: publicAsset("/images/my-creations-rendered/warm-felt-soft-grass.JPG") } },
+      { album: "creation", caption: "Woven Spectrum", media: { type: "image", src: publicAsset("/images/my-creations-rendered/woven-spectrum.JPG") } }
     ]
   }
 };
@@ -1005,7 +1008,7 @@ function TapeAFace() {
                           {row.id === "t6" && (
                             <div className="float-right mb-4 ml-5 w-[112px] overflow-hidden rounded-md border border-[#E5DFD3] bg-white/55 p-2 shadow-sm backdrop-blur-sm sm:w-[150px]">
                               <img
-                                src="/images/air-dry-assistant-qr.jpg"
+                                src={publicAsset("/images/air-dry-assistant-qr.jpg")}
                                 alt="Air-Dry Assistant WeChat Mini Program QR Code"
                                 className="h-auto w-full rounded object-cover"
                               />
@@ -1875,13 +1878,219 @@ function TapeBFace() {
   );
 }
 
+function PdfShowcase() {
+  const gazeRows = blocks.galleryData.rows.filter((row) => row.album === "gaze");
+  const creationRows = blocks.galleryData.rows.filter((row) => row.album === "creation");
+  const paperStyle = {
+    backgroundColor: "#f2eee3",
+    backgroundImage: `url('${publicAsset("/images/backgrounds/warm-paper-texture.png")}')`,
+    backgroundSize: "cover",
+    backgroundPosition: "center top",
+  };
+
+  const sectionStyle: React.CSSProperties = {
+    breakInside: "avoid",
+    pageBreakInside: "avoid",
+  };
+
+  return (
+    <main
+      className="min-h-screen text-black font-body"
+      style={{
+        ...paperStyle,
+        WebkitPrintColorAdjust: "exact",
+        printColorAdjust: "exact",
+      }}
+    >
+      <style>{`
+        @page { size: A4 landscape; margin: 10mm; }
+        body { background: #f2eee3; }
+        .pdf-page { break-after: page; page-break-after: always; }
+        .pdf-avoid { break-inside: avoid; page-break-inside: avoid; }
+        .pdf-gallery-card img { display: block; }
+      `}</style>
+
+      <section className="pdf-page flex min-h-screen flex-col items-center justify-center px-12 py-16">
+        <div className="mb-10">
+          <CassetteTapePlayer />
+        </div>
+        <p className="font-heading text-xs tracking-[0.55em] text-black/55">PERSONAL WEB SHOWCASE</p>
+        <h1 className="mt-5 text-center font-heading text-5xl font-black tracking-[0.24em]">
+          ANNIE ZHAO
+        </h1>
+        <p className="mt-6 max-w-3xl text-center text-base leading-8 tracking-[0.12em] text-black/70">
+          A static archive of both tapes: study and work life, living archive, visual observations, and rendered creations.
+        </p>
+      </section>
+
+      <section className="px-12 py-12">
+        <div className="mx-auto max-w-6xl">
+          <div className="pdf-avoid mb-10">
+            <p className="font-heading text-xs tracking-[0.45em] text-black/45">TAPE A</p>
+            <h2 className="mt-3 font-heading text-5xl font-black tracking-[0.18em]">STUDY & WORK LIFE</h2>
+            <p className="mt-5 max-w-3xl text-sm leading-7 tracking-[0.12em] text-black/65">
+              A complete text version of the timeline, expanded for reading and sharing.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-5">
+            {blocks.timelineData.rows.map((row) => (
+              <article
+                key={row.id}
+                className="pdf-avoid rounded-lg border border-black/10 bg-white/55 p-6 shadow-sm"
+                style={sectionStyle}
+              >
+                <div className="flex items-start justify-between gap-5 border-b border-black/10 pb-4">
+                  <div>
+                    <p className="font-heading text-xs tracking-[0.28em] text-black/45">{row.location}</p>
+                    <h3 className="mt-3 font-heading text-2xl font-black leading-tight tracking-[0.05em]">
+                      {row.title}
+                    </h3>
+                    <p className="mt-2 text-sm font-semibold tracking-[0.08em] text-black/70">{row.subtitle}</p>
+                  </div>
+                  <p className="shrink-0 text-right font-heading text-sm font-bold tracking-[0.16em] text-black/55">
+                    {row.year}
+                  </p>
+                </div>
+                {row.id === "t6" && (
+                  <img
+                    src={publicAsset("/images/air-dry-assistant-qr.jpg")}
+                    alt="Air-Dry Assistant WeChat Mini Program QR Code"
+                    className="float-right mb-3 ml-4 mt-5 w-28 rounded-md border border-black/10 bg-white/70 p-1"
+                  />
+                )}
+                <p className="mt-5 whitespace-pre-line text-[12px] leading-6 tracking-[0.07em] text-black/78">
+                  {row.details}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          <article className="pdf-avoid mt-8 rounded-lg border border-black/10 bg-white/45 p-7" style={sectionStyle}>
+            <h3 className="font-heading text-2xl font-black tracking-[0.12em]">Closing Reflection</h3>
+            <p className="mt-5 whitespace-pre-line text-sm leading-7 tracking-[0.08em] text-black/75">
+              {blocks.closingA.content}
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section className="pdf-page px-12 py-12">
+        <div className="mx-auto max-w-6xl">
+          <p className="font-heading text-xs tracking-[0.45em] text-black/45">TAPE B</p>
+          <h2 className="mt-3 font-heading text-5xl font-black tracking-[0.18em]">LIVING ARCHIVE</h2>
+          <p className="mt-6 max-w-4xl whitespace-pre-line text-base leading-8 tracking-[0.1em] text-black/72">
+            {blocks.tapeB.intro}
+          </p>
+
+          <div className="mt-12 grid grid-cols-2 gap-8">
+            <div className="rounded-lg border border-black/10 bg-white/50 p-8">
+              <h3 className="font-heading text-3xl font-black tracking-[0.12em]">My Gaze Framed</h3>
+              <p className="mt-4 text-sm leading-7 tracking-[0.1em] text-black/65">
+                {gazeRows.length} photographs from the living archive.
+              </p>
+            </div>
+            <div className="rounded-lg border border-black/10 bg-white/50 p-8">
+              <h3 className="font-heading text-3xl font-black tracking-[0.12em]">My Creations Rendered</h3>
+              <p className="mt-4 text-sm leading-7 tracking-[0.1em] text-black/65">
+                {creationRows.length} objects, surfaces, images, and experiments gathered as a studio archive.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-12 py-12">
+        <div className="mx-auto max-w-6xl">
+          <div className="pdf-avoid mb-8">
+            <p className="font-heading text-xs tracking-[0.45em] text-black/45">ALBUM ONE</p>
+            <h2 className="mt-3 font-heading text-4xl font-black tracking-[0.16em]">MY GAZE FRAMED</h2>
+          </div>
+          <div className="grid grid-cols-3 gap-5">
+            {gazeRows.map((row, index) => (
+              <figure
+                key={`${row.caption}-${index}`}
+                className="pdf-gallery-card pdf-avoid rounded-lg border border-black/10 bg-white/60 p-3 shadow-sm"
+                style={sectionStyle}
+              >
+                <img
+                  src={row.media.src}
+                  alt={row.caption}
+                  className="h-44 w-full rounded-md object-cover"
+                  loading="eager"
+                />
+                <figcaption className="mt-3 flex items-center justify-between gap-3 font-heading text-[10px] font-bold uppercase tracking-[0.18em] text-black/65">
+                  <span>{row.caption}</span>
+                  <span>{String(index + 1).padStart(2, "0")} / {String(gazeRows.length).padStart(2, "0")}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-12 py-12">
+        <div className="mx-auto max-w-6xl">
+          <div className="pdf-avoid mb-8">
+            <p className="font-heading text-xs tracking-[0.45em] text-black/45">ALBUM TWO</p>
+            <h2 className="mt-3 font-heading text-4xl font-black tracking-[0.16em]">MY CREATIONS RENDERED</h2>
+          </div>
+          <div className="grid grid-cols-2 gap-6">
+            {creationRows.map((row, index) => (
+              <figure
+                key={`${row.caption}-${index}`}
+                className="pdf-gallery-card pdf-avoid rounded-lg border border-black/10 bg-white/60 p-5 shadow-sm"
+                style={sectionStyle}
+              >
+                {row.media.type === "video" ? (
+                  <div className="flex h-64 w-full flex-col items-center justify-center rounded-md bg-[#141414] text-center text-white">
+                    <p className="font-heading text-xs tracking-[0.35em] text-white/45">VIDEO</p>
+                    <p className="mt-4 max-w-sm font-heading text-2xl font-black tracking-[0.08em]">{row.caption}</p>
+                    <p className="mt-4 text-xs tracking-[0.2em] text-white/45">{row.media.src}</p>
+                  </div>
+                ) : (
+                  <img
+                    src={row.media.src}
+                    alt={row.caption}
+                    className="h-64 w-full rounded-md object-contain"
+                    loading="eager"
+                  />
+                )}
+                <figcaption className="mt-4 flex items-center justify-between gap-3 font-heading text-xs font-bold uppercase tracking-[0.18em] text-black/65">
+                  <span>{row.caption}</span>
+                  <span>{String(index + 1).padStart(2, "0")} / {String(creationRows.length).padStart(2, "0")}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <article className="pdf-avoid mt-10 rounded-lg border border-black/10 bg-white/45 p-7" style={sectionStyle}>
+            <h3 className="font-heading text-2xl font-black tracking-[0.12em]">Closing Note</h3>
+            <p className="mt-5 whitespace-pre-line text-sm leading-7 tracking-[0.08em] text-black/75">
+              {blocks.closingB.content}
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+  );
+}
+
 export default function Home() {
+  const isPdfExport =
+    typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).get("export") === "pdf";
+
+  if (isPdfExport) {
+    return <PdfShowcase />;
+  }
+
   return (
     <main
       className="w-full relative min-h-screen"
       style={{
         backgroundColor: "#f2eee3",
-        backgroundImage: "url('/images/backgrounds/warm-paper-texture.png')",
+        backgroundImage: `url('${publicAsset("/images/backgrounds/warm-paper-texture.png")}')`,
         backgroundSize: "cover",
         backgroundPosition: "center top",
         backgroundRepeat: "no-repeat",

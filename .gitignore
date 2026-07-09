@@ -1,6 +1,8 @@
 node_modules/
 dist/
 /public/
+output/
+tmp/
 .DS_Store
 .env
 .env.*
