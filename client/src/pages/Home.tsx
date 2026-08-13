@@ -1,5 +1,4 @@
-import { useMemo } from "react";
-import React, { useState, useEffect, useCallback, useRef } from "react";
+import React, { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Tag, Image as ImageIcon } from "lucide-react";
 import gsap from "gsap";
@@ -11,8 +10,23 @@ gsap.registerPlugin(ScrollTrigger);
 const publicAsset = (path: string) =>
   `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 
+const paperNoiseImage =
+  "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' seed='6' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.55 0 0 0 0 0.48 0 0 0 0 0.36 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E\")";
+
+type FaceContentContainerProps = {
+  children: React.ReactNode;
+  className?: string;
+  style?: React.CSSProperties;
+};
+
+type TextContentProps = {
+  content: React.ReactNode;
+  className?: string;
+  style?: React.CSSProperties;
+};
+
 // --- Mock Components ---
-function FaceContentContainer({ children, className = "", style }: any) {
+function FaceContentContainer({ children, className = "", style }: FaceContentContainerProps) {
   return (
     <div className={`relative w-full ${className}`} style={style}>
       {children}
@@ -20,7 +34,7 @@ function FaceContentContainer({ children, className = "", style }: any) {
   );
 }
 
-function TextContent({ content, className = "", style }: any) {
+function TextContent({ content, className = "", style }: TextContentProps) {
   if (typeof content === "string") {
     return (
       <div className={className} style={{ whiteSpace: "pre-wrap", ...style }}>
@@ -385,7 +399,10 @@ function CassetteTapePlayer({
                            {/* Bottom label section (Cream with holes) */}
                            <div className="h-[35%] bg-gradient-to-b from-[#F5F1E7] to-[#EAE5DA] rounded-b-md w-[96%] mx-auto relative overflow-hidden border border-[#D0C8B8] shadow-sm flex items-center justify-between px-6">
                               {/* Texture */}
-                              <div className="absolute inset-0 bg-[url('https://d6yvfl55smr7u.cloudfront.net/assets/n5ze00pw-1770194961352-generated-image.png')] opacity-10 mix-blend-overlay" />
+                              <div
+                                className="absolute inset-0 opacity-10 mix-blend-overlay"
+                                style={{ backgroundImage: paperNoiseImage, backgroundSize: "150px 150px" }}
+                              />
                               
                               {/* Screws and holes */}
                               <div className="w-2 h-2 rounded-full bg-[#333] shadow-inner relative z-10" />
@@ -488,7 +505,7 @@ function CassetteTape({
              style={{ backgroundColor: tapeBodyColor, borderColor: tapeBorderColor }}>
 
             {/* Subtle noise texture */}
-            <div className="absolute inset-0 opacity-[0.03] mix-blend-multiply pointer-events-none" style={{ backgroundImage: "url('https://d6yvfl55smr7u.cloudfront.net/assets/n5ze00pw-1770194961352-generated-image.png')", backgroundSize: "150px" }} />
+            <div className="absolute inset-0 opacity-[0.03] mix-blend-multiply pointer-events-none" style={{ backgroundImage: paperNoiseImage, backgroundSize: "150px 150px" }} />
 
             {/* Corner Screws */}
             <div className="absolute top-3 left-3 w-2 h-2 rounded-full bg-[#B8B0A3] shadow-inner flex items-center justify-center"><div className="w-1 h-[0.5px] bg-[#333] rotate-45" /><div className="w-[0.5px] h-1 bg-[#333] absolute rotate-45" /></div>
@@ -1772,7 +1789,7 @@ function TapeBFace() {
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-overlay"
         style={{
-          backgroundImage: "url('https://d6yvfl55smr7u.cloudfront.net/assets/n5ze00pw-1770194961352-generated-image.png')",
+          backgroundImage: paperNoiseImage,
           backgroundSize: "400px 400px",
         }}
       />

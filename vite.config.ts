@@ -40,6 +40,15 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id: string) {
+          if (!id.includes("node_modules")) return;
+          if (id.includes("framer-motion") || id.includes("gsap")) return "motion";
+          return "vendor";
+        },
+      },
+    },
   },
   server: {
     host: "0.0.0.0",
