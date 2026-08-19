@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Tag, Image as ImageIcon } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,6 +12,9 @@ const publicAsset = (path: string) =>
 
 const paperNoiseImage =
   "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' seed='6' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.55 0 0 0 0 0.48 0 0 0 0 0.36 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E\")";
+
+const softSpring = { type: "spring", stiffness: 130, damping: 18, mass: 0.8 } as const;
+const inViewViewport = { once: false, amount: 0.24 } as const;
 
 type FaceContentContainerProps = {
   children: React.ReactNode;
@@ -279,11 +282,28 @@ function CassetteTapePlayer({
   hasTape?: boolean;
   tapeColor?: string;
 }) {
+  const shouldReduceMotion = useReducedMotion();
+  const reelAnimation = hasTape && !shouldReduceMotion ? { rotate: 360 } : { rotate: 0 };
+  const reelTransition = { duration: 1.45, repeat: Infinity, ease: "linear" } as const;
+  const dialTransition = { duration: 5.5, repeat: Infinity, ease: "linear" } as const;
+
   return (
     <div className="relative w-[520px] h-[340px] max-w-[100vw] scale-75 sm:scale-100 origin-top flex justify-center">
       {/* Player Body Container */}
-      <div
+      <motion.div
         className="absolute bottom-0 w-[500px] h-[320px] rounded-sm shadow-[0_0px_80px_-10px_rgba(255,236,209,0.8)] flex gap-1 p-2"
+        animate={
+          hasTape && !shouldReduceMotion
+            ? {
+                boxShadow: [
+                  "0 0px 80px -10px rgba(255,236,209,0.8)",
+                  `0 0px 92px -4px ${tapeColor}66`,
+                  "0 0px 80px -10px rgba(255,236,209,0.8)",
+                ],
+              }
+            : undefined
+        }
+        transition={{ duration: 1.6, repeat: hasTape ? Infinity : 0, ease: "easeInOut" }}
         style={{
           background: "#d8cabc", // Base shadow color for the gaps between panels
         }}
@@ -299,17 +319,25 @@ function CassetteTapePlayer({
             <div className="absolute bottom-2 right-2 w-1.5 h-1.5 rounded-full bg-[#B8B0A3] shadow-inner" />
             
             {/* Dial 1 */}
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#F5F5F5] to-[#B0B0B0] shadow-[0_4px_6px_rgba(0,0,0,0.3)] relative overflow-hidden border border-[#D0D0D0]">
+            <motion.div
+              className="w-12 h-12 rounded-full bg-gradient-to-br from-[#F5F5F5] to-[#B0B0B0] shadow-[0_4px_6px_rgba(0,0,0,0.3)] relative overflow-hidden border border-[#D0D0D0]"
+              animate={hasTape && !shouldReduceMotion ? { rotate: 360 } : { rotate: 0 }}
+              transition={dialTransition}
+            >
                <div className="absolute inset-0 rotate-45 bg-gradient-to-t from-black/20 to-transparent w-full h-full" />
                {/* Raised bar on dial */}
                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-3 bg-gradient-to-b from-[#FDFDFD] to-[#C0C0C0] shadow-sm rotate-[-30deg]" />
-            </div>
+            </motion.div>
             {/* Dial 2 */}
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#F5F5F5] to-[#B0B0B0] shadow-[0_4px_6px_rgba(0,0,0,0.3)] relative overflow-hidden border border-[#D0D0D0]">
+            <motion.div
+              className="w-12 h-12 rounded-full bg-gradient-to-br from-[#F5F5F5] to-[#B0B0B0] shadow-[0_4px_6px_rgba(0,0,0,0.3)] relative overflow-hidden border border-[#D0D0D0]"
+              animate={hasTape && !shouldReduceMotion ? { rotate: -360 } : { rotate: 0 }}
+              transition={dialTransition}
+            >
                <div className="absolute inset-0 rotate-45 bg-gradient-to-t from-black/20 to-transparent w-full h-full" />
                {/* Raised bar on dial */}
                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-3 bg-gradient-to-b from-[#FDFDFD] to-[#C0C0C0] shadow-sm rotate-[45deg]" />
-            </div>
+            </motion.div>
           </div>
 
           {/* Bottom Left - Speaker Grill (Coral/Orange) */}
@@ -345,8 +373,21 @@ function CassetteTapePlayer({
                <div className="w-full h-full bg-[#222]/90 shadow-[inset_0_5px_15px_rgba(0,0,0,0.8)] rounded-sm relative overflow-hidden border border-[#D0C8B8] flex items-center justify-center">
                  {/* Handwriting Text inside the screen */}
                  {!hasTape && (
-                   <div 
+                   <motion.div
                      className="absolute inset-0 flex items-center justify-center pointer-events-none z-10"
+                     animate={
+                       shouldReduceMotion
+                         ? undefined
+                         : {
+                             opacity: [0.72, 0.9, 0.78],
+                             textShadow: [
+                               "0 0 8px rgba(255,236,209,0.22)",
+                               "0 0 16px rgba(255,236,209,0.36)",
+                               "0 0 8px rgba(255,236,209,0.22)",
+                             ],
+                           }
+                     }
+                     transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
                    >
                      <div 
                        className="text-[#ffecd1] text-xl sm:text-2xl text-center opacity-80"
@@ -359,7 +400,7 @@ function CassetteTapePlayer({
                        <p>Welcome to the</p>
                        <p>scenes of my story</p>
                      </div>
-                   </div>
+                   </motion.div>
                  )}
                  
                  {/* Actual Tape inside */}
@@ -381,7 +422,11 @@ function CassetteTapePlayer({
                                 <div className="absolute inset-2 border-[6px] border-[#F4A4C8]/50 rounded-full" />
                                 <div className="w-4 h-4 rounded-full bg-[#ef6f3c]" />
                                 {/* Rotating teeth */}
-                                <div className="absolute inset-2 border-[4px] border-dashed border-[#B0A898] rounded-full animate-[spin_4s_linear_infinite]" />
+                                <motion.div
+                                  className="absolute inset-2 border-[4px] border-dashed border-[#B0A898] rounded-full"
+                                  animate={reelAnimation}
+                                  transition={reelTransition}
+                                />
                               </div>
                               
                               {/* Tape Window between reels */}
@@ -392,7 +437,11 @@ function CassetteTapePlayer({
                                 <div className="absolute inset-2 border-[6px] border-[#F4A4C8]/50 rounded-full" />
                                 <div className="w-4 h-4 rounded-full bg-[#ef6f3c]" />
                                 {/* Rotating teeth */}
-                                <div className="absolute inset-2 border-[4px] border-dashed border-[#B0A898] rounded-full animate-[spin_4s_linear_infinite]" />
+                                <motion.div
+                                  className="absolute inset-2 border-[4px] border-dashed border-[#B0A898] rounded-full"
+                                  animate={hasTape && !shouldReduceMotion ? { rotate: -360 } : { rotate: 0 }}
+                                  transition={reelTransition}
+                                />
                               </div>
                            </div>
                            
@@ -436,8 +485,27 @@ function CassetteTapePlayer({
              <div className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-[#B8B0A3] shadow-inner" />
              
              {/* Black Screen */}
-             <div className="w-[70px] h-[50px] bg-white rounded-sm shadow-[inset_0_2px_5px_rgba(0,0,0,0.8)] relative overflow-hidden ml-2 border border-slate-200">
+             <div className="w-[70px] h-[50px] bg-[#1e2323] rounded-sm shadow-[inset_0_2px_5px_rgba(0,0,0,0.8)] relative overflow-hidden ml-2 border border-slate-200">
                 <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-bl from-white/10 to-transparent" />
+                <div className="absolute inset-x-2 bottom-2 flex h-7 items-end gap-1">
+                  {Array.from({ length: 5 }).map((_, index) => (
+                    <motion.span
+                      key={index}
+                      className="w-2 rounded-t-sm"
+                      style={{ backgroundColor: hasTape ? tapeColor : "rgba(255,255,255,0.28)" }}
+                      animate={
+                        hasTape && !shouldReduceMotion
+                          ? { height: [`${8 + index * 2}px`, `${24 - index}px`, `${10 + index * 3}px`] }
+                          : { height: "8px" }
+                      }
+                      transition={{
+                        duration: 0.9 + index * 0.08,
+                        repeat: hasTape ? Infinity : 0,
+                        ease: "easeInOut",
+                      }}
+                    />
+                  ))}
+                </div>
              </div>
 
              {/* Playback Controls Container */}
@@ -462,7 +530,7 @@ function CassetteTapePlayer({
              </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
@@ -484,14 +552,27 @@ function CassetteTape({
   const accentColor = color;
   const tapeBodyColor = "#FDFBF7"; // Main player body color
   const tapeBorderColor = "#E5DFD3"; // Player border color
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (disabled || !onClick) return;
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onClick();
+    }
+  };
   
   return (
     <motion.div
-      whileHover={!disabled ? { y: -8, scale: 1.03 } : {}}
+      whileHover={!disabled ? { y: -10, scale: 1.035, rotate: label === "TAPE A" ? -1.2 : 1.2 } : {}}
       whileTap={!disabled ? { scale: 0.95 } : {}}
+      transition={softSpring}
       onClick={!disabled ? onClick : undefined}
+      onKeyDown={handleKeyDown}
+      role="button"
+      tabIndex={disabled ? -1 : 0}
+      aria-disabled={disabled}
+      aria-label={`Play ${label}: ${sublabel}`}
       className={`
-        relative cursor-pointer select-none group [transform:translateZ(0)]
+        relative cursor-pointer select-none group outline-none [transform:translateZ(0)]
         ${disabled ? "opacity-0 pointer-events-none" : "opacity-100"}
         w-[306px] h-[195px] sm:w-[360px] sm:h-[230px]
       `}
@@ -542,7 +623,7 @@ function CassetteTape({
                   {/* Left Reel */}
                   <div className="w-10 h-10 rounded-full border-2 border-[#E5DFD3] flex items-center justify-center relative bg-white shadow-sm">
                      {/* Spinning teeth inside reel */}
-                     <div className="absolute inset-[2px] border-[2px] border-dashed border-[#D4CBB8] rounded-full group-hover:animate-[spin_4s_linear_infinite]" />
+                     <div className="absolute inset-[2px] border-[2px] border-dashed border-[#D4CBB8] rounded-full group-hover:animate-[spin_4s_linear_infinite] group-focus-visible:animate-[spin_4s_linear_infinite]" />
                      <div className="w-3 h-3 rounded-full bg-[#D4CBB8]" />
                   </div>
                   
@@ -556,7 +637,7 @@ function CassetteTape({
                   {/* Right Reel */}
                   <div className="w-10 h-10 rounded-full border-2 border-[#E5DFD3] flex items-center justify-center relative bg-white shadow-sm">
                      {/* Spinning teeth inside reel */}
-                     <div className="absolute inset-[2px] border-[2px] border-dashed border-[#D4CBB8] rounded-full group-hover:animate-[spin_4s_linear_infinite]" />
+                     <div className="absolute inset-[2px] border-[2px] border-dashed border-[#D4CBB8] rounded-full group-hover:animate-[spin_4s_linear_infinite] group-focus-visible:animate-[spin_4s_linear_infinite]" />
                      <div className="w-3 h-3 rounded-full bg-[#D4CBB8]" />
                   </div>
                </div>
@@ -875,20 +956,30 @@ function TapeAFace() {
           {blocks.timelineData.rows.map((row, index) => (
             <motion.div
               key={row.id}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{
-                duration: 0.8,
-                delay: index * 0.05,
-                ease: "easeOut",
+              initial={{
+                opacity: 0,
+                y: 34,
+                x: index % 2 === 0 ? -16 : 16,
+                filter: "blur(5px)",
               }}
-              viewport={{ once: true }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+                x: 0,
+                filter: "blur(0px)",
+              }}
+              transition={{
+                duration: 0.78,
+                delay: index * 0.05,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              viewport={inViewViewport}
               className="group"
             >
               <button
                 onClick={() => toggleExpand(row.id)}
                 data-testid={`button-timeline-expand-${row.id}`}
-                className="w-full overflow-hidden text-left py-6 transition-colors duration-500 cursor-pointer hover:bg-white/5 px-4 -mx-4 rounded"
+                className="w-full overflow-hidden text-left py-6 transition-all duration-500 cursor-pointer hover:bg-white/10 hover:translate-x-1 focus-visible:bg-white/10 focus-visible:outline-none px-4 -mx-4 rounded"
                 style={{ borderBottom: "none" }}
               >
                 <div className="flex flex-col gap-3">
@@ -1065,10 +1156,10 @@ function TapeAFace() {
 
         {/* Closing Section */}
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          viewport={{ once: true }}
+          initial={{ opacity: 0, y: 30, filter: "blur(5px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+          viewport={inViewViewport}
           style={{
             borderTop: "1px solid rgba(255,255,255,0.12)",
             paddingTop: "64px",
@@ -1138,6 +1229,7 @@ function TapeBFace() {
   const sightRows = gallerySections.sights.rows;
   const creationRows = gallerySections.creations.rows;
   const [sightIndex, setSightIndex] = useState(1);
+  const [sightDirection, setSightDirection] = useState(1);
   const [creationIndex, setCreationIndex] = useState(-1);
   const [creationDirection, setCreationDirection] = useState(1);
   const [expandedSightIndex, setExpandedSightIndex] = useState<number | null>(null);
@@ -1155,7 +1247,11 @@ function TapeBFace() {
     expandedSightIndex === null ? null : sightRows[clampIndex(expandedSightIndex, sightRows.length)];
 
   const goToSightIndex = (index: number) => {
-    setSightIndex(clampIndex(index, sightRows.length));
+    const nextIndex = clampIndex(index, sightRows.length);
+    if (nextIndex !== sightIndex) {
+      setSightDirection(nextIndex > sightIndex ? 1 : -1);
+    }
+    setSightIndex(nextIndex);
   };
 
   const goToPrevSight = () => {
@@ -1348,9 +1444,10 @@ function TapeBFace() {
             drag="y"
             dragConstraints={{ top: -40, bottom: 40 }}
             onDragEnd={(_, info) => handleSightSwipe(info.offset.y)}
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.42, ease: "easeOut" }}
+            whileDrag={{ scale: 0.985 }}
+            initial={{ opacity: 0, y: sightDirection > 0 ? 46 : -46, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 -mt-2 block w-[292px] min-h-[392px] cursor-grab bg-black px-[34px] pb-7 pt-3 opacity-100 shadow-[0_22px_48px_rgba(12,18,20,0.22)] active:cursor-grabbing"
             data-testid="panel-gallery-sight-swipe"
           >
@@ -1485,6 +1582,7 @@ function TapeBFace() {
               drag="x"
               dragConstraints={{ left: -50, right: 50 }}
               onDragEnd={(_, info) => handleCreationSwipe(info.offset.x)}
+              whileDrag={{ scale: 0.992 }}
               className="relative cursor-grab overflow-hidden bg-[#fbf7ed] px-10 py-9 active:cursor-grabbing"
               data-testid="panel-gallery-texture-flipbook"
             >
@@ -1573,9 +1671,10 @@ function TapeBFace() {
             drag="y"
             dragConstraints={{ top: -36, bottom: 36 }}
             onDragEnd={(_, info) => handleSightSwipe(info.offset.y)}
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.36, ease: "easeOut" }}
+            whileDrag={{ scale: 0.985 }}
+            initial={{ opacity: 0, y: sightDirection > 0 ? 36 : -36, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 -mt-1 block w-[212px] min-h-[318px] cursor-grab bg-black px-[28px] pb-6 pt-2 opacity-100 shadow-[0_18px_38px_rgba(12,18,20,0.22)] active:cursor-grabbing"
             data-testid="panel-gallery-sight-swipe-mobile"
           >
@@ -1664,6 +1763,7 @@ function TapeBFace() {
         drag="x"
         dragConstraints={{ left: -42, right: 42 }}
         onDragEnd={(_, info) => handleCreationSwipe(info.offset.x)}
+        whileDrag={{ scale: 0.99 }}
         className="relative cursor-grab rounded-[16px] bg-[#d8caba] p-3 shadow-[0_24px_48px_rgba(64,54,42,0.17)] active:cursor-grabbing"
         data-testid="panel-gallery-texture-flipbook-mobile"
       >
@@ -1794,7 +1894,13 @@ function TapeBFace() {
         }}
       />
       <div className="w-full max-w-[1280px] mx-auto flex flex-col h-full z-10">
-        <div className="mb-14 text-center space-y-6">
+        <motion.div
+          className="mb-14 text-center space-y-6"
+          initial={{ opacity: 0, y: 34, filter: "blur(5px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          viewport={inViewViewport}
+        >
           <h2 className="text-4xl md:text-5xl font-heading font-black text-black uppercase tracking-[0.2em] relative inline-block drop-shadow-sm">
             {blocks.tapeB.header}
             <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-transparent via-[#b7a4ea] to-transparent opacity-80" />
@@ -1802,7 +1908,7 @@ function TapeBFace() {
           <p className="text-sm md:text-base font-body text-black max-w-2xl mx-auto leading-relaxed tracking-wide">
             {blocks.tapeB.intro}
           </p>
-        </div>
+        </motion.div>
 
         <div className="space-y-28">
           <section className="space-y-4">
