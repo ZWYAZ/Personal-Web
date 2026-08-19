@@ -166,10 +166,153 @@
     transform-origin: center;
   }
 
+  @keyframes tape-signal-sweep {
+    0% {
+      transform: translateY(-130%) skewY(-8deg);
+      opacity: 0;
+    }
+    22% {
+      opacity: 0.5;
+    }
+    100% {
+      transform: translateY(190%) skewY(-8deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes magnetic-flow {
+    0% {
+      background-position: 0% 50%;
+    }
+    100% {
+      background-position: 180% 50%;
+    }
+  }
+
+  @keyframes timeline-stitch {
+    0%,
+    100% {
+      transform: translateY(-50%) scaleY(0.78);
+      opacity: 0.36;
+    }
+    50% {
+      transform: translateY(-50%) scaleY(1);
+      opacity: 0.75;
+    }
+  }
+
+  @keyframes page-corner-breathe {
+    0%,
+    100% {
+      opacity: 0.48;
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    50% {
+      opacity: 0.72;
+      transform: translate3d(-3px, 3px, 0) rotate(-1.2deg);
+    }
+  }
+
+  .tape-signal-screen::after {
+    content: "";
+    position: absolute;
+    inset: -35% 0;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(255,255,255,0.2) 43%,
+        rgba(255,255,255,0.5) 50%,
+        rgba(255,255,255,0.16) 56%,
+        transparent 100%
+      );
+    mix-blend-mode: screen;
+    animation: tape-signal-sweep 2.6s ease-in-out infinite;
+  }
+
+  .magnetic-line {
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(255,255,255,0.18),
+        rgba(255,255,255,0.04) 24%,
+        rgba(255,255,255,0.44) 42%,
+        rgba(255,255,255,0.04) 58%,
+        rgba(0,0,0,0.24) 76%,
+        rgba(255,255,255,0.08)
+      );
+    background-size: 180% 100%;
+    animation: magnetic-flow 1.45s linear infinite;
+  }
+
+  .timeline-row-marker {
+    position: absolute;
+    left: 0.1rem;
+    top: 2.1rem;
+    width: 0.55rem;
+    height: 2.15rem;
+    border-left: 1px solid rgba(153, 214, 234, 0.54);
+    border-right: 1px solid rgba(153, 214, 234, 0.24);
+    border-radius: 999px;
+    opacity: 0;
+    transform: translateY(-50%) scaleY(0.78);
+    transition: opacity 260ms ease;
+  }
+
+  .timeline-row-marker::after {
+    content: "";
+    position: absolute;
+    inset: 0.18rem 0.12rem;
+    border-radius: inherit;
+    background:
+      repeating-linear-gradient(
+        180deg,
+        rgba(153, 214, 234, 0.78) 0 2px,
+        transparent 2px 6px
+      );
+  }
+
+  button:hover > .timeline-row-marker,
+  button:focus-visible > .timeline-row-marker {
+    opacity: 1;
+    animation: timeline-stitch 1.7s ease-in-out infinite;
+  }
+
+  .flipbook-page-curl::after {
+    content: "";
+    position: absolute;
+    right: 0.2rem;
+    top: 0.2rem;
+    width: 4.5rem;
+    height: 4.5rem;
+    pointer-events: none;
+    border-top-right-radius: 0.5rem;
+    background:
+      linear-gradient(
+        135deg,
+        rgba(255,255,255,0.82) 0%,
+        rgba(255,255,255,0.38) 36%,
+        rgba(113,83,56,0.12) 64%,
+        transparent 70%
+      );
+    clip-path: polygon(100% 0, 0 0, 100% 100%);
+    mix-blend-mode: multiply;
+    animation: page-corner-breathe 3.8s ease-in-out infinite;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .grainient-field {
       animation: none;
       transform: scale(0.9);
+    }
+
+    .tape-signal-screen::after,
+    .magnetic-line,
+    button:hover > .timeline-row-marker,
+    button:focus-visible > .timeline-row-marker,
+    .flipbook-page-curl::after {
+      animation: none;
     }
   }
 

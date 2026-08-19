@@ -413,6 +413,32 @@ function CassetteTapePlayer({
                        transition={{ duration: 0.5, ease: "easeOut" }}
                        className="absolute inset-2 rounded-sm"
                      >
+                        {!shouldReduceMotion && (
+                          <div className="pointer-events-none absolute -inset-3 z-30">
+                            {Array.from({ length: 7 }).map((_, index) => (
+                              <motion.span
+                                key={index}
+                                className="absolute h-[2px] w-5 rounded-full bg-white/70"
+                                style={{
+                                  left: `${18 + index * 10}%`,
+                                  top: `${14 + (index % 3) * 18}%`,
+                                  backgroundColor: index % 2 === 0 ? tapeColor : "#ffecd1",
+                                }}
+                                initial={{ opacity: 0, scaleX: 0, x: 0, rotate: index % 2 === 0 ? -18 : 18 }}
+                                animate={{
+                                  opacity: [0, 0.85, 0],
+                                  scaleX: [0, 1, 0.35],
+                                  x: index % 2 === 0 ? [0, -18, -28] : [0, 18, 28],
+                                }}
+                                transition={{
+                                  duration: 0.72,
+                                  delay: index * 0.035,
+                                  ease: "easeOut",
+                                }}
+                              />
+                            ))}
+                          </div>
+                        )}
                         {/* Tape details imitating the image */}
                         <div className="absolute inset-0 p-1 flex flex-col">
                            {/* Pink tape area */}
@@ -485,7 +511,7 @@ function CassetteTapePlayer({
              <div className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-[#B8B0A3] shadow-inner" />
              
              {/* Black Screen */}
-             <div className="w-[70px] h-[50px] bg-[#1e2323] rounded-sm shadow-[inset_0_2px_5px_rgba(0,0,0,0.8)] relative overflow-hidden ml-2 border border-slate-200">
+             <div className="tape-signal-screen w-[70px] h-[50px] bg-[#1e2323] rounded-sm shadow-[inset_0_2px_5px_rgba(0,0,0,0.8)] relative overflow-hidden ml-2 border border-slate-200">
                 <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-bl from-white/10 to-transparent" />
                 <div className="absolute inset-x-2 bottom-2 flex h-7 items-end gap-1">
                   {Array.from({ length: 5 }).map((_, index) => (
@@ -631,7 +657,7 @@ function CassetteTape({
                   <div className="w-24 h-7 bg-[#222] rounded-[2px] shadow-[inset_0_2px_5px_rgba(0,0,0,0.8)] flex items-center justify-center overflow-hidden border border-slate-300 relative">
                      {/* Glass reflection and magnetic tape line */}
                      <div className="absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-transparent" />
-                     <div className="w-full h-[3px]" style={{ backgroundColor: accentColor }} />
+                     <div className="magnetic-line w-full h-[3px]" style={{ backgroundColor: accentColor }} />
                   </div>
 
                   {/* Right Reel */}
@@ -979,9 +1005,10 @@ function TapeAFace() {
               <button
                 onClick={() => toggleExpand(row.id)}
                 data-testid={`button-timeline-expand-${row.id}`}
-                className="w-full overflow-hidden text-left py-6 transition-all duration-500 cursor-pointer hover:bg-white/10 hover:translate-x-1 focus-visible:bg-white/10 focus-visible:outline-none px-4 -mx-4 rounded"
+                className="relative w-full overflow-hidden text-left py-6 transition-all duration-500 cursor-pointer hover:bg-white/10 hover:translate-x-1 focus-visible:bg-white/10 focus-visible:outline-none px-4 -mx-4 rounded"
                 style={{ borderBottom: "none" }}
               >
+                <span aria-hidden="true" className="timeline-row-marker" />
                 <div className="flex flex-col gap-3">
                   {/* Year and Location */}
                   <div
@@ -1596,7 +1623,7 @@ function TapeBFace() {
                   animate={{ opacity: 1, rotateY: 0, x: 0 }}
                   exit={{ opacity: 0, rotateY: creationDirection > 0 ? 26 : -26, x: creationDirection > 0 ? -34 : 34 }}
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative flex h-full min-h-[490px] origin-left flex-col"
+                  className="flipbook-page-curl relative flex h-full min-h-[490px] origin-left flex-col"
                   style={{ transformStyle: "preserve-3d" }}
                 >
                   <div className={`flex-1 overflow-hidden rounded-[10px] ${
@@ -1778,7 +1805,7 @@ function TapeBFace() {
               animate={{ opacity: 1, rotateY: 0, x: 0 }}
               exit={{ opacity: 0, rotateY: creationDirection > 0 ? 24 : -24, x: creationDirection > 0 ? -26 : 26 }}
               transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-              className="relative flex min-h-[420px] flex-col"
+              className="flipbook-page-curl relative flex min-h-[420px] flex-col"
               style={{ transformStyle: "preserve-3d" }}
             >
               <p className="font-body text-[9px] uppercase tracking-[0.24em] text-black/36">Album two · flipbook</p>
